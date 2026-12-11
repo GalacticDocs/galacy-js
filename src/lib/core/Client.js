@@ -2,7 +2,7 @@ import {
     ActivityType,
     ChannelType,
     ChatInputCommandInteraction,
-    Client,
+    Client as DiscordClient,
     ContextMenuCommandInteraction,
     EmbedBuilder,
     GuildMember,
@@ -17,3 +17,7 @@ import {
     TextBasedChannel,
     TextChannel,
 } from "discord.js";
+
+export class Client extends DiscordClient {
+    
+}
