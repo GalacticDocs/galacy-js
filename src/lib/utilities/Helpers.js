@@ -1,17 +1,4 @@
-import { GuildMember } from "discord.js";
 import moment from "moment";
-
-import { Client } from "../core/Client";
-
-/**
- * @template T
- * @typedef IPaginator
- * @property {T[]} current Returns the current page including the items provided from the array.
- * @property {number} amount Return the amount of pages.
- * @property {string} display Displays the current page to the end page, examples:
- * - 1/5
- * - 7/20
- */
 
 /**
  * Returns the full name of the month for a given date.
@@ -82,7 +69,7 @@ const ParseSize = (bytes, si = false, decimals = 1) => {
  * @param {T[]} array - The array to paginate items from.
  * @param {number} page - The page to display.
  * @param {number} perPage - Items to display per page.
- * @returns {IPaginator<T>} */
+ * @returns {import("../../interfaces").IPaginator<T>} */
 const Paginate = (array, page = 1, perPage = 10) => {
     const duplicate = array.slice();
     const start = (page - 1) * perPage;
@@ -98,11 +85,49 @@ const Paginate = (array, page = 1, perPage = 10) => {
     };
 };
 
-/** 
+/**
  * Transforms a permission string into a human-readable string.
  * @param {import("discord.js").PermissionsString} permission
  * @returns {string} */
-const permissionSpaces = (permission) => permission.replace(/([a-z])([A-Z])/g, "$1 $2");
+const permissionSpaces = (permission) =>
+    permission.replace(/([a-z])([A-Z])/g, "$1 $2");
 
 /**
- *  */
+ * Shuffles the letters of the provided word(s).
+ * @param {string | string[]} str - The word(s) to shuffle.
+ * @returns {string | string[]} The shuffled word(s). */
+const shuffleLetters = (str) => {
+    if (Array.isArray(str)) {
+        return str.map((s) => shuffleLetters(s));
+    }
+
+    return str
+        .split("")
+        .sort(() => Math.random() - 0.5)
+        .join("");
+};
+
+/**
+ * Reverse the provided string.
+ * @param {string | string[]} str - The word(s) to reverse.
+ * @returns {string | string[]} The reversed word(s). */
+const reverseString = (str) => {
+    if (Array.isArray(str)) {
+        return str.map((s) => reverseString(s));
+    }
+
+    return str
+        .split("")
+        .reverse()
+        .join("");
+};
+
+export {
+    getMonth,
+    toPromise,
+    ParseSize,
+    Paginate,
+    permissionSpaces,
+    shuffleLetters,
+    reverseString,
+};

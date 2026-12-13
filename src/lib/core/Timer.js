@@ -2,20 +2,6 @@ import moment from "moment";
 const parsems = (async () => (await import("parse-ms")).default)();
 import { Timestamps } from "./Time";
 
-/** @typedef {"Minimal" | "Average" | "Long"} DiscordTimestampType */
-/**
- * @typedef ParseTimeData
- * @property {boolean} fromNow - Whether to parse the time from now or from a given time.
- * @property {boolean} includeSeconds - Whether to include seconds in the parsed string.
- * @property {string} base - A string to append to the beginning of the parsed string.
- */
-/**
- * @typedef ITime
- * @property {"Completed" | "In Progress"} state - The state of the timer.
- * @property {"lowered" | "none" | "raised"} changed - Whether the time has changed.
- * @property {number} current_time - The current time.
- */
-
 /**
  * Creates a promise that resolves after a specified amount of time.
  *
@@ -27,7 +13,7 @@ const Sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
  * Parses a given time into a human-readable string, with optional parameters.
  *
  * @param {number} ms - The time in milliseconds to parse.
- * @param {ParseTimeData} [data] - An object containing various options to modify how the time is parsed.
+ * @param {import("../../interfaces").ParseTimeData} [data] - An object containing various options to modify how the time is parsed.
  * @returns {Promise<string>} - A promise that resolves with a human-readable string representing the given time. */
 const parseTime = async (
     ms,
@@ -56,11 +42,11 @@ const parseTime = async (
  * Gets the current time stats.
  *
  * @param {number} num - The number to get the time stats from.
- * @return {{ current: number; changed: ITime["changed"] }} */
+ * @return {{ current: number; changed: import("../../interfaces").ITime["changed"] }} */
 const getTimeLength = (num) => {
     const str = num.toString();
     let i = num;
-    /** @type {ITime["changed"]} */
+    /** @type {import("../../interfaces").ITime["changed"]} */
     let c = "none";
     const sslt = str.split("");
     const s = sslt[sslt.length - 1];
@@ -109,7 +95,7 @@ const getMaxTime = (num) => {
  * Counts down from a given start number, pausing execution at 5-second intervals.
  *
  * @param {number} start - The initial number to count down from.
- * @returns {Promise<ITime>} A promise that resolves with an object containing the countdown state,
+ * @returns {Promise<import("../../interfaces").ITime>} A promise that resolves with an object containing the countdown state,
  *          any changes made to the start number, and the final current time. */
 const countDown = async (start) => {
     const s = getTimeLength(start);
@@ -132,7 +118,7 @@ const countDown = async (start) => {
  * Counts up to a given end number, pausing execution at 5-second intervals.
  *
  * @param {number} end - The final number to count up to.
- * @returns {Promise<ITime>} A promise that resolves with an object containing the countdown state,
+ * @returns {Promise<import("../../interfaces").ITime>} A promise that resolves with an object containing the countdown state,
  *          any changes made to the end number, and the final current time. */
 const countUp = async (end) => {
     const e = getTimeLength(end);
@@ -174,7 +160,7 @@ const CurrentFormattedTime = (ms) => {
  * Formats a given time in milliseconds into a Discord-readable string.
  *
  * @param {number} ms - The time in milliseconds to be formatted.
- * @param {DiscordTimestampType} [type] - The type of timestamp to fetch.
+ * @param {import("../../types").DiscordTimestampType} [type] - The type of timestamp to fetch.
  * @return {string} A human-readable string representation of the time. */
 const DiscordTimestamp = (ms, type = "Average") => {
     let seconds = ms / 1000;
