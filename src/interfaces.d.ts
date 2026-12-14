@@ -52,6 +52,21 @@ export interface IEvent {
     once: boolean;
 }
 
+export interface CommandOptions {
+    ensure?: {
+        /** Ensures the user is cached before proceeding the command. */
+        user?: boolean;
+        /** Ensures the member is cached before proceeding the command. */
+        member?: boolean;
+    };
+    /** Whether to defer the reply. */
+    defer?: boolean;
+    /** Whether the reply should be ephemeral. */
+    ephemeral?: boolean;
+    /** Checks if the id of the user is included in owner ids. */
+    owner?: boolean;
+}
+
 export interface UpdateCommandOptions {
     guildId?: string;
     clear?: boolean;
@@ -189,9 +204,10 @@ export interface IContext {
         base: GuildEmojiManager;
         fetch: {
             (id: Snowflake, options?: BaseFetchOptions): Promise<GuildEmoji>;
-            (id?: undefined, options?: BaseFetchOptions): Promise<
-                Collection<Snowflake, GuildEmoji>
-            >;
+            (
+                id?: undefined,
+                options?: BaseFetchOptions
+            ): Promise<Collection<Snowflake, GuildEmoji>>;
         };
     };
     /**
@@ -206,9 +222,10 @@ export interface IContext {
         base: GuildStickerManager;
         fetch: {
             (id: Snowflake, options?: BaseFetchOptions): Promise<Sticker>;
-            (id?: Snowflake, options?: BaseFetchOptions): Promise<
-                Collection<Snowflake, Sticker>
-            >;
+            (
+                id?: Snowflake,
+                options?: BaseFetchOptions
+            ): Promise<Collection<Snowflake, Sticker>>;
         };
     };
     /** The message that triggered the command. */

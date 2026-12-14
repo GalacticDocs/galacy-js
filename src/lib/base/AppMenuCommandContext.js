@@ -20,7 +20,6 @@ class AppMenuCommandContext {
     appCommand;
 
     /**
-     * 
      * @param {Client} client - The client to use for core operations for Discord.
      * @param {ContextMenuCommandInteraction} appCommand - The interaction to use for main operations. */
     constructor(client, appCommand) {
@@ -72,7 +71,10 @@ class AppMenuCommandContext {
      * @param {string | MessagePayload | import("discord.js").InteractionReplyOptions} options - The options to send with the message.
      * @returns {Promise<void>} */
     async sendMessage(options) {
-        return await this.client.sendAppMenuCmdMessage(this.appCommand, options);
+        return await this.client.sendAppMenuCmdMessage(
+            this.appCommand,
+            options
+        );
     }
 
     /**
@@ -80,7 +82,7 @@ class AppMenuCommandContext {
      * Replies with an embed message to a user with a certain theme.
      * @param {import("../../interfaces").EmbedTypes} theme - The theme of the message.
      * @param {string} title - The category/title for the message embed.
-     * @param {string} description - The description for the message embed. 
+     * @param {string} description - The description for the message embed.
      * @returns {Promise<void>} */
     async sendThemedMessage(theme, title, description) {
         return await this.client.sendThemedAppMenuCmdMessage(
@@ -114,7 +116,7 @@ class AppMenuCommandContext {
      * @param {User} user - The user to check.
      * @returns {boolean} Whether the user is the same as the executor. */
     isSameSelfUser(user) {
-        return user.id === this.user.id
+        return user.id === this.user.id;
     }
 
     /**
@@ -126,3 +128,5 @@ class AppMenuCommandContext {
         return user.id === this.me.user.id;
     }
 }
+
+export { AppMenuCommandContext };

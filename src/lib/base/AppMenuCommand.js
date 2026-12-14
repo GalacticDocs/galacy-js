@@ -25,7 +25,7 @@ class AppMenuCommand {
      * @public
      * @abstract
      * @readonly
-     * @type {import("./Types")}
+     * @type {import("../../interfaces").CommandOptions}
      * @description The options to parse with the context menu command. */
     commandOptions;
 
@@ -40,6 +40,7 @@ class AppMenuCommand {
 
     /** 
      * @abstract
+     * @param {import("./AppMenuCommandContext").AppMenuCommandContext} context 
      * @returns {Promise<void>} */
     async exec(context) {
         throw new Error(`exec() method not implemented yet for Context Menu Command '${this.commandData.name}'.`);
