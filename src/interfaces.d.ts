@@ -257,3 +257,21 @@ export interface IBlacklist {
     /** The reason for the user being blacklisted. */
     reason: string;
 }
+
+export interface FindOptions {
+    value: string;
+    /** NOTE: This options is only required/used for: "message" */
+    channel?: Exclude<
+        TextBasedChannel,
+        DMChannel | PartialDMChannel | PartialGroupDMChannel
+    >;
+    /** NOTE: This options is only required/used for: "channel" */
+    channel_type?: ChannelTypes;
+    /** NOTE: This options is only required/used for:
+     * - "member"
+     * - "role"
+     * - "emoji"
+     * - "sticker"
+     * - "channel" */
+    guild?: Guild;
+}

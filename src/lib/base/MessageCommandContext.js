@@ -92,7 +92,7 @@ class MessageCommandContext {
      * @public
      * @description Finds specified object on Discord or the guild itself.
      * @param {"user"|"guild"|"member"|"role"|"emoji"|"sticker"|"message"|"channel"} sort
-     * @param {unknown[]} args - The arguments which will be used for fetching the provided type.
+     * @param {import("../../interfaces").FindOptions} opts - The options including the values which will be used for fetching the provided type.
      * >
      * E.g.:
      * - User: ctx.find("user", <ID|USERNAME|GLOBAL DISPLAY NAME|MENTION>);
@@ -104,8 +104,21 @@ class MessageCommandContext {
      * - Channel:
      * - Guild
      */
-    find(sort, ...args) {
-        //
+    async find(sort, opts) {
+        switch (sort) {
+            case "user":
+                return await this.client.resolvers.user(opts.value);
+            case "member":
+                if (!opts.guild) return this.#message.reply({
+                    
+                })
+            case "role":
+            case "emoji":
+            case "sticker":
+            case "message":
+            case "channel":
+            case "guild":
+        }
     }
 
     /**
