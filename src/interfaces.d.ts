@@ -14,9 +14,11 @@ import {
     GuildStickerManager,
     Snowflake,
     BaseFetchOptions,
+    GuildEmojiManager,
 } from "discord.js";
-import { UserResolvable, ChannelResolvable } from "./types";
+import { UserResolvable, ChannelResolvable, ChannelTypes } from "./types";
 import { Collection } from "qulity";
+import { Client } from "./lib/core/Client";
 
 export interface IPCContent {
     op: string;
@@ -110,7 +112,7 @@ export interface IEmbedTypes {
 
 export interface IContext {
     /** The client instance. */
-    client: SkybotClient;
+    client: Client;
     /** The user that triggered the command. */
     user: User;
     /** The member that triggered the command. */
@@ -189,7 +191,7 @@ export interface IContext {
     find(
         sort: "channel",
         guild: Guild,
-        type: ChannelStringTypes,
+        type: ChannelTypes,
         identifier: unknown
     ): Promise<ChannelResolvable | null>;
     /**

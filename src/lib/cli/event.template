@@ -1,0 +1,32 @@
+import { Event } from "../lib/base/Event";
+import { Client } from "../lib/core/Client";
+
+export default class {{name}} extends Event {
+    /** 
+     * @public
+     * @type {import("discord.js").ClientEvents} */
+    name;
+    /**
+     * @public
+     * @type {boolean} */
+    once;
+
+    /**
+     * @public
+     * @param {Client} client
+     * @param {{ event: import("discord.js").ClientEvents; once: boolean }} opts */
+    constructor(client, opts) {
+        super(client);
+
+        this.name = opts.event;
+        this.once = opts.once;
+    }
+
+    /**
+    * @param {import('discord.js').Client} client
+{{jsdocParams}}
+    */
+    async run({{fnArgs}}) {
+        // Handle {{name}}
+    }
+}

@@ -31,7 +31,7 @@ class SlashCommandContext {
 
     /**
      * @public
-     * The user which initiated the slash command.
+     * @description The user which initiated the slash command.
      * @returns {User} The user who ran the command. */
     get user() {
         return this.slashCommand.user;
@@ -39,7 +39,7 @@ class SlashCommandContext {
 
     /**
      * @public
-     * The member which initiated the slash command.
+     * @description The member which initiated the slash command.
      * @returns {GuildMember | null} The member who ran the command. */
     get member() {
         return this.slashCommand.member;
@@ -47,15 +47,15 @@ class SlashCommandContext {
 
     /**
      * @public
-     * Gets the member instance of the bot from the current guild.
+     * @description Gets the member instance of the bot from the current guild.
      * @returns {GuildMember | null} The member instance of the Discord bot. */
     get me() {
-        return this.slashCommand.guild.members.cache.get(this.user.id) || null;
+        return this.slashCommand.guild.me || null;
     }
 
     /**
      * @public
-     * Replies with an embed message to a user.
+     * @description Replies with an embed message to a user.
      * @param {string} title - The category/title for the message embed.
      * @param {string} description - The description for the message embed.
      * @returns {Promise<void>} */
@@ -88,7 +88,7 @@ class SlashCommandContext {
      * @returns {Promise<void>} */
     async sendThemedMessage(theme, title, description) {
         return await this.client.sendThemedSlashCmdMessage(
-            this.appCommand,
+            this.slashCommand,
             theme,
             title,
             description
