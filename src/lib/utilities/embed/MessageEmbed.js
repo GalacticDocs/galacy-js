@@ -4,7 +4,7 @@ import { EmbedThemes } from "./Themes";
 export class MessageEmbed {
     /**
      * @public
-     * @param {import("./Themes").EmbedTypes} theme - The theme to assign to the embed.
+     * @param {import("../../../types").KeyofType<typeof EmbedThemes>} theme - The theme to assign to the embed.
      * @param {string} title - The title to assign to the embed.
      * @param {string} description - The description to assign to the embed.
      * @returns {EmbedBuilder} The configured embed. */
