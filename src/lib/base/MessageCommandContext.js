@@ -8,6 +8,7 @@ import {
     GuildMember,
     GuildStickerManager,
     Message,
+    MessageFlags,
     PartialGroupDMChannel,
     Role,
     RoleManager,
@@ -19,6 +20,7 @@ import { Logger } from "../core/Logger";
 import ChannelResolver from "../resolvers/regular/Channel";
 import StrictChannelResolver from "../resolvers/strict/Channel";
 import { IContext } from "../../interfaces";
+import { MessageEmbed } from "../utilities/embed/MessageEmbed";
 
 /** @typedef {() => void} FindUser */
 
@@ -104,14 +106,22 @@ class MessageCommandContext {
      * - Channel:
      * - Guild
      */
-    async find(sort, opts) {
+    async find(sort, options) {
         switch (sort) {
             case "user":
                 return await this.client.resolvers.user(opts.value);
             case "member":
-                if (!opts.guild) return this.#message.reply({
-                    
-                })
+                if (!opts.guild)
+                    return this.#message.reply({
+                        embeds: [
+                            new MessageEmbed().default(
+                                "Cancel",
+                                "Missing Arguments",
+                                "The 'guild' argument was never provided, this argument is required in the find options for fetching members.\n\nPlease report this error to the developer with `/report`"
+                            ),
+                        ],
+                    });
+                return await this.client.resolvers.member()
             case "role":
             case "emoji":
             case "sticker":

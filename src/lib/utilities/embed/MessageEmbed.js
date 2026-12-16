@@ -4,12 +4,30 @@ import { EmbedThemes } from "./Themes";
 export class MessageEmbed {
     /**
      * @private
-     * @type {EmbedBuilder}
-     */
+     * @type {EmbedBuilder} */
     #embed;
 
     constructor() {
         this.#embed = new EmbedBuilder();
+    }
+
+    /**
+     * @public
+     * @param {import("../../../types").KeyofType<typeof EmbedThemes>} theme - The theme to assign to the embed.
+     * @param {string} title - The title to assign to the embed.
+     * @param {string} description - The description to assign to the embed.
+     * @returns {EmbedBuilder} The configured embed. */
+    default(theme, title, description) {
+        const thm = EmbedThemes[theme];
+        this.#embed //
+            .setAuthor({
+                name: title,
+                iconURL: thm.icon,
+            })
+            .setColor(thm.color)
+            .setDescription(description);
+
+        return embed;
     }
 
     /**
