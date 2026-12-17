@@ -56,11 +56,32 @@ export default class MemberResolver {
         if (identifier instanceof GuildMember) return identifier;
         if (identifier instanceof ThreadMember) return identifier.guildMember;
         if (identifier instanceof Message) return identifier.member;
-        
+
         try {
-            
+            const filtered = this.#guild.members.cache.filter(
+                (m) => m.displayName.toLowerCase() === identifier.toLowerCase()
+            );
+            if (filtered.size > 1) return filtered.toJSON();
+
+            const processor = this.#guild.members.cache.find(
+                (m) =>
+                    m.user === identifier ||
+                    m.user.username.toLowerCase() ===
+                        identifier.toLowerCase() ||
+                    m.user.displayName.toLowerCase() ===
+                        identifier.toLowerCase() ||
+                    m.user.id === identifier.replace(/[\\<>@!]/g, "") ||
+                    m.id === identifier.replace(/[\\<>@!]/g, "")
+            );
         } catch (err) {
-            logger.error(`An error occurred while trying to fetch User '${typeof identifier === "string" ? identifier : identifier.username}', error:`, err);
+            logger.error(
+                `An error occurred while trying to fetch User '${
+                    typeof identifier === "string"
+                        ? identifier
+                        : identifier.username
+                }', error:`,
+                err
+            );
             return null;
         }
     }

@@ -91,21 +91,15 @@ export class MessageContainer {
 
     /**
      * @description Allows you to create a custom container within one function ({@link MessageContainer.build build} method not needed)
-     * @template {APIComponent | ComponentBuilder} T 
+     * @template {APIComponent | ComponentBuilder} T
      * @param {T[]} components - The components to add to the container. */
     createCustom(...components) {
         /** @type {APIComponent[]} */
-        const comps = [];
-
-        for (const component of components) {
-            if (component instanceof FileBuilder) comps.push(component.toJSON());
-            if (component instanceof MediaGalleryBuilder) comps.push(component.toJSON());
-            if (component instanceof SectionBuilder) comps.push(component.toJSON());
-            if (component instanceof SeparatorBuilder) comps.push(component.toJSON());
-            if (component instanceof TextDisplayBuilder) comps.push(component.toJSON());
-
-            comps.push(component);
-        }
+        const comps = components.map((component) =>
+            typeof component?.toJSON === "function"
+                ? component.toJSON()
+                : component
+        );
 
         this.#container.components = comps;
     }
