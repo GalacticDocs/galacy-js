@@ -43,7 +43,7 @@ export default class MemberResolver {
      * user using the UserResolver and checks if the user is part of the guild.
      *
      * @param {import("../../../types").UserResolvable} identifier - The user identifier to search for.
-     * @returns {Promise<GuildMember | null>} The matching GuildMember or ThreadMember, or null if not found
+     * @returns {Promise<GuildMember | GuildMember[] | null>} The matching GuildMember or ThreadMember, or null if not found
      * or the guild is unavailable. */
     async get(identifier) {
         if (!this.#guild.available) {
@@ -73,6 +73,17 @@ export default class MemberResolver {
                     m.user.id === identifier.replace(/[\\<>@!]/g, "") ||
                     m.id === identifier.replace(/[\\<>@!]/g, "")
             );
+
+            if (!processor) {
+                const user = await this.#user_resolver.get(identifier);
+                if (!user) return null;
+
+                return this.user_resolver.isInGuild(user, this.guild)
+                    ? await this.#guild.members.fetch(user.id)
+                    : null;
+            }
+
+            return processor;
         } catch (err) {
             logger.error(
                 `An error occurred while trying to fetch User '${
