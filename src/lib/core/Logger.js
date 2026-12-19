@@ -149,13 +149,13 @@ const Logger = (name) => {
          * @param {number} stop - The reason as of why the program was terminated.
          * @param {any[]} message - The message to be logged. This can be any type of
          *                  		data that can be  stringified. */
-        fatal: (stopcode, ...message) => {
+        fatal: (exitCode, ...message) => {
             writeFile("fatal", message.join(" "));
 
             const log = formatLog("fatal", name, message);
             console.log(log);
 
-            process.exit(stopcode);
+            process.exit(exitCode);
         },
     };
 };

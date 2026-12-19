@@ -5,26 +5,34 @@ import { logger } from "../index";
 /**
  * @typedef {Object} MemberResolverPayload
  * @property {Guild} guild - The guild of which the member should be fetched from.
- * @property {UserResolver} user_resolver - The resolver which will be used instead if it couldn't be found by the member resolver.
+ * @property {UserResolver} user_resolver - A fallback resolver to find users if not found in the guild.
  */
 
+/**
+ * A resolver for fetching `GuildMember` or `ThreadMember` from a guild.
+ * This class uses a fallback `UserResolver` to find users if they are not found in the guild's cache.
+ */
 export default class MemberResolver {
     /**
      * @private
+     * @description The guild from which members will be fetched.
      * @readonly
      * @type {Guild}
-     * @description The guild of which the member should be fetched from. */
+     */
     #guild;
     /**
      * @private
+     * @description A fallback resolver used when a member cannot be found in the guild's cache.
      * @readonly
      * @type {UserResolver}
-     * @description The resolver which will be used instead if it couldn't be found by the member resolver. */
+     */
     #user_resolver;
 
     /**
      * @public
-     * @param {MemberResolverPayload} payload - The payload to use for fetching members. */
+     * @constructor
+     * @param {MemberResolverPayload} payload - The payload containing the guild and user resolver.
+     */
     constructor(payload) {
         this.#guild = payload.guild;
         this.#user_resolver = payload.user_resolver;
@@ -33,18 +41,25 @@ export default class MemberResolver {
     /**
      * @public
      * @description
-     * Finds a member in the guild by given identifier or object.
+     * Resolves a member (or members) from the guild by a given identifier.
+     * The identifier can be a `GuildMember`, `ThreadMember`, `Message`, or a `UserResolvable` (e.g., username, ID).
      *
-     * The identifier can be a UserResolvable, which includes instances of
-     * GuildMember, ThreadMember, and Message. If the identifier is a string,
-     * it will match users by username, displayName, or user ID.
+     * - If the identifier is a `GuildMember`, it is returned directly.
+     * - If the identifier is a `ThreadMember`, the associated `GuildMember` is returned.
+     * - If the identifier is a `Message`, the associated `GuildMember` is returned.
+     * - If the identifier is a string, it is matched against usernames, display names, or IDs.
+     * - If the member is not found in the cache, the `UserResolver` is used to fetch the user, and the user is checked for guild membership.
      *
-     * If no matching member is found in the cache, it attempts to fetch the
-     * user using the UserResolver and checks if the user is part of the guild.
+     * @param {import("../../../types").UserResolvable} identifier - The identifier to search for (can be a username, ID, or member object).
+     * @returns {Promise<GuildMember | GuildMember[] | null>} A promise that resolves to:
+     * - A single `GuildMember` if found.
+     * - An array of `GuildMember` if multiple matches are found.
+     * - `null` if the member is not found, the guild is unavailable, or an error occurs.
      *
-     * @param {import("../../../types").UserResolvable} identifier - The user identifier to search for.
-     * @returns {Promise<GuildMember | GuildMember[] | null>} The matching GuildMember or ThreadMember, or null if not found
-     * or the guild is unavailable. */
+     * @example
+     * const member = await ctx.client.resolvers.member.get('UsER_Xd');
+     * console.log(member.displayName);
+     */
     async get(identifier) {
         if (!this.#guild.available) {
             logger.error(
@@ -78,7 +93,7 @@ export default class MemberResolver {
                 const user = await this.#user_resolver.get(identifier);
                 if (!user) return null;
 
-                return this.user_resolver.isInGuild(user, this.guild)
+                return this.#user_resolver.isInGuild(user, this.#guild)
                     ? await this.#guild.members.fetch(user.id)
                     : null;
             }
