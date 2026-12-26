@@ -1,12 +1,12 @@
 import { Logger } from "../core/Logger";
 import { Client } from "../core/Client";
 
-import MemberResolver from "./Regular/Member";
+import MemberResolver from "./guild/Member";
 import RoleResolver from "./Regular/Role";
-import ChannelResolver from "./Regular/Channel";
+import ChannelResolver from "./guild/Channel";
 import EmojiResolver from "./Regular/Emoji";
 
-import UserResolver from "./Strict/User";
+import UserResolver from "./client/User";
 import StrictChannelResolver from "./Strict/Channel";
 import MessageResolver from "./Strict/Message";
 import StrictEmojiResolver from "./Strict/Emoji";

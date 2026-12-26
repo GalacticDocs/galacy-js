@@ -21,7 +21,7 @@ const getMonth = (date) => {
  * @example
  * toPromise("Hello").then(console.log); // "Hello"
  * toPromise(() => "Hello").then(console.log); // "Hello"
- * 
+ *
  * await toPromise(() => {
  *      // code to execute
  * });
@@ -145,11 +145,20 @@ const reverseString = (str) => {
         return str.map((s) => reverseString(s));
     }
 
-    return str
-        .split("")
-        .reverse()
-        .join("");
+    return str.split("").reverse().join("");
 };
+
+/**
+ * Checks whether a string contains at least one ASCII digit.
+ * @param {string} value
+ */
+const hasNumber = (value) => typeof value === "string" && /\d/.test(value);
+
+/** 
+ * Checks whether the specified GuildMember has a global name set yet.
+ * @param {GuildMember} m - The GuildMember to verify.
+ */
+const hasGlobalName = (m) => Boolean(m.user?.globalName);
 
 export {
     getMonth,
@@ -159,4 +168,6 @@ export {
     permissionSpaces,
     shuffleLetters,
     reverseString,
+    hasNumber,
+    hasGlobalName,
 };
