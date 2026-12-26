@@ -84,7 +84,7 @@ export default class EmojiResolver {
                     `<a:${e.name}:${e.id}>` === identifier
             );
 
-            return filtered || null;
+            return filtered.size > 0 ? filtered.first() : null;
         } catch (err) {
             logger.error(
                 `An error occurred while trying to fetch GuildEmoji '${
